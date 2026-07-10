@@ -1,11 +1,11 @@
 {
   "name": "reheader",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "description": "Open-source Chrome extension to modify HTTP request & response headers. A privacy-respecting ModHeader replacement.",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test",
     "zip": "sh scripts/zip.sh"
   }
 }

@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
       - name: Test
-        run: node --test test/
+        run: node --test
       - name: Build zip
         run: sh scripts/zip.sh
       - name: Create release

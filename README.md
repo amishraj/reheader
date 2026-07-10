@@ -75,7 +75,7 @@ automatically.
 ## Development
 
 ```sh
-node --test test/        # run unit tests
+node --test              # run unit tests
 python3 scripts/gen_icons.py  # regenerate icons
 sh scripts/zip.sh        # build a distributable zip into dist/
 ```
