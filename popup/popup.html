@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ReHeader</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="4.4" rx="2.2" class="bar bar-1"/>
+        <rect x="3" y="10" width="13" height="4.4" rx="2.2" class="bar bar-2"/>
+        <rect x="3" y="16" width="8" height="4.4" rx="2.2" class="bar bar-3"/>
+      </svg>
+      <span class="brand-name">ReHeader</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="pauseBtn" class="icon-btn" title="Pause all modifications">
+        <svg viewBox="0 0 24 24"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg>
+      </button>
+      <button id="menuBtn" class="icon-btn" title="More options">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+      </button>
+    </div>
+    <div id="menu" class="menu" hidden></div>
+  </header>
+
+  <div id="pausedBanner" class="banner banner-paused" hidden>
+    All modifications are paused.
+    <button id="resumeBtn" class="link-btn">Resume</button>
+  </div>
+  <div id="errorBanner" class="banner banner-error" hidden></div>
+
+  <nav id="profileTabs" class="profile-tabs" aria-label="Profiles"></nav>
+
+  <section id="profilePanel" class="profile-panel"></section>
+
+  <footer class="statusbar">
+    <span id="statusText"></span>
+    <a href="https://github.com/amishraj/reheader" target="_blank" rel="noreferrer">GitHub</a>
+  </footer>
+
+  <div id="toast" class="toast" hidden>
+    <span id="toastText"></span>
+    <button id="undoBtn" class="link-btn">Undo</button>
+  </div>
+
+  <datalist id="headerNames"></datalist>
+  <datalist id="resourceTypes"></datalist>
+  <input type="file" id="importFile" accept=".json,application/json" hidden />
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
