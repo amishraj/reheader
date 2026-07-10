@@ -53,6 +53,12 @@ Until it's on the Chrome Web Store, install from source (takes ~30 seconds):
 
 Works on Chrome, Edge, Brave, Arc, and any Chromium ≥ 121.
 
+> **Extensions blocked by IT policy?** Use
+> [**ReHeader Desktop**](https://github.com/amishraj/reheader-desktop) instead — a
+> tiny local app that does the same thing through a local proxy, with no
+> extension, no certificate install, and no admin rights. Profiles are
+> interchangeable with this extension.
+
 ## Migrating from ModHeader
 
 Open ReHeader → **⋮ menu → Import** and select a ModHeader JSON export. Profiles, request/response
