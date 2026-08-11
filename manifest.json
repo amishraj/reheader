@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "ReHeader — Modify HTTP Headers",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Modify request & response headers, redirect URLs, with profiles, filters and import/export. Open source, no tracking, ever.",
   "minimum_chrome_version": "121",
   "permissions": ["declarativeNetRequest", "storage"],

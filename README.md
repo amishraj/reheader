@@ -67,6 +67,11 @@ automatically.
 
 ## Usage notes
 
+- **DevTools won't show the modifications — they are still applied.** `declarativeNetRequest`
+  rewrites headers inside the browser's network stack, *after* the point where DevTools records
+  the request. The Network panel therefore shows the original headers even though the modified
+  ones went out on the wire. Verify with an echo service (e.g. `https://httpbin.org/headers`) or
+  your server's logs, not the DevTools panel.
 - **Empty value = remove.** A header row with a name but an empty value strips that header from
   requests (or responses).
 - **Filters use RE2 regex** (Chrome's `declarativeNetRequest` engine). Lookaheads/backreferences

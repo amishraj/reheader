@@ -1,6 +1,8 @@
 // Translates ReHeader state into chrome.declarativeNetRequest dynamic rules.
 // Pure functions — no chrome.* usage — so this module is unit-testable in Node.
 
+import { RESOURCE_TYPES } from './data.js';
+
 /**
  * Build DNR rules from extension state.
  *
@@ -132,7 +134,10 @@ function resourceTypesFor(profile) {
 function baseCondition(resourceTypes, regexFilter) {
   const condition = {};
   if (regexFilter) condition.regexFilter = regexFilter;
-  if (resourceTypes) condition.resourceTypes = resourceTypes;
+  // A condition without resourceTypes matches every type EXCEPT main_frame,
+  // so top-level navigations would silently miss modifications. Always list
+  // the types explicitly, defaulting to all of them.
+  condition.resourceTypes = resourceTypes || [...RESOURCE_TYPES];
   return condition;
 }
 

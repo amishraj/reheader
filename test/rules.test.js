@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildRules, collectRegexes, importProfiles, isValidHeaderName } from '../src/rules.js';
+import { RESOURCE_TYPES } from '../src/data.js';
 
 let n = 0;
 const makeId = () => `id${n++}`;
@@ -28,7 +29,22 @@ test('set and remove request headers', () => {
     { header: 'X-Api-Key', operation: 'set', value: 'abc' },
     { header: 'Referer', operation: 'remove' },
   ]);
-  assert.deepEqual(rules[0].condition, {});
+  assert.deepEqual(rules[0].condition, { resourceTypes: RESOURCE_TYPES });
+});
+
+test('rules apply to main_frame by default (regression: DNR omits main_frame when resourceTypes is unset)', () => {
+  const s = state({
+    headers: [header('X-A', '1')],
+    respHeaders: [header('X-B', '2')],
+    redirects: [{ id: 'r1', enabled: true, from: 'https://a/(.*)', to: 'https://b/\\1' }],
+    filters: [{ id: 'f1', enabled: true, type: 'exclude', value: '\\.png$' }],
+  });
+  const { rules } = buildRules(s);
+  assert.ok(rules.length >= 3);
+  for (const rule of rules) {
+    assert.ok(rule.condition.resourceTypes.includes('main_frame'),
+      `${rule.action.type} rule must match main_frame`);
+  }
 });
 
 test('response headers included alongside request headers', () => {
