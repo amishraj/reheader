@@ -143,6 +143,19 @@ body {
 .banner-paused { background: var(--pause-bg); color: var(--pause-text); }
 .banner-error { background: var(--warn-bg); color: var(--warn-text); white-space: pre-line; }
 
+.scope-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 7px 10px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  color: var(--warn-text);
+  font-size: 12px;
+}
+.scope-note .link-btn { white-space: nowrap; }
+
 .link-btn {
   border: none;
   background: none;

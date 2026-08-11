@@ -185,6 +185,23 @@ function renderPanel() {
     mutate(() => { p.enabled = on; });
   })));
 
+  // Unscoped header modifications hit every site the user visits and can
+  // break unrelated pages (credentialed CORS, logins, CSP). Nudge toward an
+  // include filter whenever modifications are active with no URL scoping.
+  const activeMods =
+    p.headers.filter((h) => h.enabled && h.name.trim()).length +
+    p.respHeaders.filter((h) => h.enabled && h.name.trim()).length;
+  const scoped = (p.filters || []).some((f) => f.enabled && f.type === 'include' && f.value);
+  if (p.enabled && activeMods && !scoped) {
+    panel.append(el('div', { class: 'scope-note' },
+      el('span', {}, 'Applies to every site you visit — unscoped headers can break unrelated pages.'),
+      el('button', {
+        class: 'link-btn',
+        onclick: () => mutate(() => p.filters.push(newFilter('include'))),
+      }, 'Limit to URLs'),
+    ));
+  }
+
   panel.append(
     headerSection('Request headers', p.headers, () => p.headers.push(newHeader())),
     headerSection('Response headers', p.respHeaders, () => p.respHeaders.push(newHeader())),
@@ -324,12 +341,14 @@ function filterSection(p) {
         spellcheck: 'false',
         value: row.value,
         oninput: (e) => { row.value = e.target.value; save(); },
+        onchange: () => render(),
       });
     } else {
       valueInput = regexInput({
         class: 'cell cell-filter',
         placeholder: row.type === 'include' ? '.*://api\\.example\\.com/.*' : '.*\\.png$',
         value: row.value,
+        onchange: () => render(),
       }, (v) => { row.value = v; save(); });
     }
     section.append(rowEl(row, rows, [select, valueInput]));
